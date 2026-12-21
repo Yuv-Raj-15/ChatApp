@@ -110,76 +110,75 @@
         <p id="status">Enter Username</p>
     </div>
     <script>
-        let uid=document.getElementById("username");
-        function generateOTP(){
-            return Math.floor(100000+Math.random()*900000);
-        }
-        let otp;
-        let userinfo=null;
-        uid.addEventListener("input",async()=>{
-            let text=uid.value;
-            if(text==""){
-                document.getElementById("emailid").style.display="none";
-                document.getElementById("cnf").innerText="Send OTP";
-                document.getElementById("status").innerText="Enter Username";
-                return;
-            }
-            let responce=await fetch(`/search-user?name=${text}`);
-            userinfo=await responce.json();
-            if(userinfo!=null){
-                document.getElementById("emailid").style.display="none";
-                document.getElementById("cnf").innerText="Send OTP to Registered Email";
-                document.getElementById("status").innerText="Account Found";
-            }
-            else{
-                document.getElementById("emailid").style.display="block";
-                document.getElementById("cnf").innerText="Signup";
-                document.getElementById("status").innerText="Create Account";
-            }
-        });
-        document.getElementById("cnf").addEventListener("click",async(e)=>{
-            e.preventDefault();
-            if(uid.value==""){
-                uid.placeholder="Enter Unique id";
-                return;
-            }
-            otp=generateOTP();
-            var templateParams;
-            if(userinfo!=null){
-                templateParams={
-                    name:userinfo.name,
-                    email:userinfo.email,
-                    passcode:otp,
-                };
-            }
-            else{
-                let email=document.getElementById("emailid").value;
-                if(email==""){
-                    document.getElementById("emailid").placeholder="Enter Email Id";
-                    return;
-                }
-                templateParams={
-                    name:uid.value,
-                    email:email,
-                    passcode:otp,
-                };
-            }
-            emailjs.send('service_27dtauo','template_ybjg65m',templateParams).then(()=>{
-                document.getElementById("cnf").style.backgroundColor="#7bf1a8";
-                document.getElementById("cnf").disabled=true;
-                document.getElementById("otps").placeholder="OTP Sent";
-                document.getElementById("status").innerText="Check Email";
-            });
+    const uid = document.getElementById("username");
+    const emailid = document.getElementById("emailid");
+    const cnf = document.getElementById("cnf");
+    const otps = document.getElementById("otps");
+    const statusEl = document.getElementById("status");
+    let userExists = false;
 
+    uid.addEventListener("input", async () => {
+        let text = uid.value.trim();
+        cnf.disabled = false;
+        cnf.style.backgroundColor = "";
+        if (text == "") {
+            emailid.style.display = "none";
+            cnf.innerText = "Send OTP";
+            statusEl.innerText = "Enter Username";
+            return;
+        }
+        let r = await fetch(`/search-user?name=${encodeURIComponent(text)}`);
+        userExists = (await r.json()).exists;
+        if (userExists) {
+            emailid.style.display = "none";
+            cnf.innerText = "Send OTP to Registered Email";
+            statusEl.innerText = "Account Found";
+        } else {
+            emailid.style.display = "block";
+            cnf.innerText = "Signup";
+            statusEl.innerText = "Create Account";
+        }
+    });
+
+    cnf.addEventListener("click", async (e) => {
+        e.preventDefault();
+        if (uid.value.trim() == "") { uid.placeholder = "Enter Unique id"; return; }
+        if (!userExists && emailid.value.trim() == "") {
+            emailid.placeholder = "Enter Email Id";
+            return;
+        }
+        cnf.disabled = true;
+        statusEl.innerText = "Sending...";
+        let r = await fetch("/send-otp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ userName: uid.value.trim(), email: emailid.value.trim() })
         });
-        document.getElementById("otps").addEventListener("input",()=>{
-            let userotp=document.getElementById("otps").value;
-            if(userotp==otp){
-                document.getElementById("status").innerText="Verified";
-                document.querySelector("form").submit();
-            }
+        if (r.ok) {
+            cnf.style.backgroundColor = "#7bf1a8";
+            otps.placeholder = "OTP Sent";
+            statusEl.innerText = "Check Email";
+        } else {
+            cnf.disabled = false;
+            statusEl.innerText = (await r.json()).error || "Failed";
+        }
+    });
+
+    otps.addEventListener("input", async () => {
+        if (otps.value.length !== 6) return;
+        let r = await fetch("/verify-otp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ userName: uid.value.trim(), otp: otps.value })
         });
-    </script>
+        if (r.ok) {
+            statusEl.innerText = "Verified";
+            window.location.href = "/chats";
+        } else {
+            statusEl.innerText = (await r.json()).error || "Wrong OTP";
+        }
+    });
+</script>
 
 </body>
 </html>

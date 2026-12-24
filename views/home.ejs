@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5b4be1">
+  <meta name="description" content="Chat with your friends, one to one or in groups.">
+  <title>Log in - Let's Chat</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
+</head>
+<body class="login">
+  <section class="story">
+    <span class="brand"><img src="/favicon.svg" width="34" height="34" alt="">Let's Chat</span>
+    <div>
+      <h1>Say hello. Stay close.</h1>
+      <p>Messages, photos and group plans with the people you like, all in one friendly place.</p>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <span>Chai at 5? ☕</span>
+      <span>Yes! I'll bring the samosas 🎉</span>
+      <span>Best news all day 😄</span>
+    </div>
+  </section>
+  <main id="box">
+    <nav class="tabs" aria-label="Log in or create an account">
+      <button id="tab-login" type="button" aria-pressed="true">Log in</button>
+      <button id="tab-signup" type="button" aria-pressed="false">Create account</button>
+    </nav>
+    <h2 id="title">Welcome back</h2>
+    <p id="intro">We'll email a code to your registered address.</p>
+    <form id="login-form">
+      <label for="username">Username</label>
+      <input id="username" autocomplete="username" maxlength="50" required>
+      <button class="primary send">Send OTP</button>
+    </form>
+    <form id="signup-form" hidden>
+      <label for="new-username">Choose a username</label>
+      <input id="new-username" placeholder="for example, asha_k" autocomplete="username" maxlength="20" required>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label class="check">
+        <input id="accept" type="checkbox" required>
+        <span>I am 18 or older and I accept the <a href="/terms" target="_blank">Terms</a> and <a href="/privacy" target="_blank">Privacy Policy</a>.</span>
+      </label>
+      <button class="primary send">Create account</button>
+    </form>
+    <form id="verify-form" hidden>
+      <label for="otp">6-digit code</label>
+      <input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+      <button class="primary">Verify and continue</button>
+    </form>
+    <p id="status" role="status"></p>
+    <p class="legal"><a href="/terms">Terms</a> <a href="/privacy">Privacy Policy</a></p>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>

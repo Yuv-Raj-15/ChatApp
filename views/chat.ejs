@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#5b4be1">
+  <title>Let's Chat</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true"><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.500 8.500-2 5-5 2 2-5Z"/></symbol><symbol id="i-group" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.500 6 6M16 5.500a3.500 3.500 0 0 1 0 6M18 14.500c2 .8 3 2.800 3 5.500"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.200"/><circle cx="8" cy="17" r="2.200"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol><symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 2.700 6 2.700 8 0M9 9.500v.1M15 9.500v.1"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11-8.500 8.500a5 5 0 0 1-7-7L13 4a3.300 3.300 0 0 1 4.700 4.700L9.200 17a1.700 1.700 0 0 1-2.400-2.400L14.500 7"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3.500-6.500Zm7.500 1.500L20 4"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3Zm3 11v5"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M7 16V11a5 5 0 0 1 8-4m2 4v5l2 2H7m3 2h4M4 4l16 16"/></symbol></svg>
+  <div id="app">
+    <aside id="sidebar">
+      <header>
+        <button id="me" type="button" title="Your profile"></button>
+        <button id="open-explore" type="button" class="icon" aria-label="Explore people" title="Explore people"><svg aria-hidden="true"><use href="#i-compass"/></svg></button>
+        <button id="new-group" type="button" class="icon" aria-label="New group" title="New group"><svg aria-hidden="true"><use href="#i-group"/></svg></button>
+        <button id="settings" type="button" class="icon" aria-label="Settings" title="Settings"><svg aria-hidden="true"><use href="#i-settings"/></svg></button>
+      </header>
+      <div class="search">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Find people by username" aria-label="Find people" maxlength="20">
+      </div>
+      <div id="requests"></div>
+      <ul id="list"><li class="note">Loading your chats…</li></ul>
+    </aside>
+    <main id="chat">
+      <div id="banner" hidden>Reconnecting…</div>
+      <div id="empty">
+        <img src="/favicon.svg" width="76" height="76" alt="">
+        <h2 id="greeting">Welcome</h2>
+        <p>Pick a chat, or meet someone new in Explore.</p>
+        <button id="find-friend" type="button" class="primary">Explore people</button>
+      </div>
+      <section id="explore" hidden>
+        <header>
+          <button id="explore-back" type="button" class="icon" aria-label="Back to chats" title="Back to chats"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+          <h2>Explore</h2>
+          <nav class="tabs" aria-label="Explore">
+            <button id="tab-people" type="button" aria-pressed="true">People</button>
+            <button id="tab-groups" type="button" aria-pressed="false">Groups</button>
+          </nav>
+        </header>
+        <div class="explore-body">
+          <div id="people-pane">
+          <label class="switch">
+            <input id="discoverable" type="checkbox">
+            <span><strong>Show me in Explore</strong><small>Others can see your name, photo and region, and send you a friend request.</small></span>
+          </label>
+          <ul id="people"></ul>
+          <button id="more-people" type="button" class="link" hidden>Show more people</button>
+          </div>
+          <div id="groups-pane" hidden>
+            <div class="group-tools">
+              <input id="group-search" type="search" placeholder="Search groups" aria-label="Search groups" maxlength="60">
+              <button id="create-public" type="button" class="primary">Create group</button>
+            </div>
+            <div id="categories" class="chips"></div>
+            <ul id="groups" class="cards"></ul>
+            <button id="more-groups" type="button" class="link" hidden>Show more groups</button>
+          </div>
+        </div>
+      </section>
+      <section id="conversation" hidden>
+        <header>
+          <button id="back" type="button" class="icon" aria-label="Back to chats" title="Back to chats"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+          <span id="peer-avatar"></span>
+          <span id="peer"><strong id="peer-name"></strong><small id="peer-status"></small></span>
+          <button id="find" type="button" class="icon" aria-label="Search this chat" title="Search this chat"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+          <button id="options" type="button" class="icon" aria-label="Chat options" title="Chat options"><svg aria-hidden="true"><use href="#i-more"/></svg></button>
+        </header>
+        <input id="find-text" type="search" placeholder="Search this chat" aria-label="Search this chat" maxlength="50" hidden>
+        <div id="messages">
+          <button id="older" class="link" hidden>Load older messages</button>
+          <div id="stream" aria-live="polite"></div>
+        </div>
+        <p id="error" role="alert"></p>
+        <div id="context" hidden><span></span><button id="cancel" type="button" class="icon" aria-label="Cancel" title="Cancel"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+        <div id="emojis" hidden></div>
+        <form id="composer">
+          <button id="emoji" type="button" class="icon" aria-label="Emoji" title="Emoji"><svg aria-hidden="true"><use href="#i-smile"/></svg></button>
+          <button id="attach" type="button" class="icon" aria-label="Send a file" title="Send a file"><svg aria-hidden="true"><use href="#i-clip"/></svg></button>
+          <input id="file" type="file" hidden>
+          <input id="text" placeholder="Write a message" aria-label="Message" maxlength="2000" autocomplete="off">
+          <button id="send" class="icon" aria-label="Send" title="Send"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <dialog id="dialog">
+    <h2></h2>
+    <div class="body"></div>
+    <button class="link close">Close</button>
+  </dialog>
+  <dialog id="ask">
+    <form method="dialog">
+      <h2></h2>
+      <p class="note"></p>
+      <input autocomplete="off">
+      <div class="buttons">
+        <button class="link" value="cancel" formnovalidate>Cancel</button>
+        <button class="primary" value="ok"></button>
+      </div>
+    </form>
+  </dialog>
+  <output id="toast" popover="manual"></output>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

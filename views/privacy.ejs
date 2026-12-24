@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy - Let's Chat</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <main class="page">
+    <a href="/" class="brand"><img src="/favicon.svg" width="34" height="34" alt="">Let's Chat</a>
+    <h1>Privacy Policy</h1>
+    <p>Last updated: 24 December 2026</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li>Your username and email address, and the date you accepted the terms</li>
+      <li>The server region where your account was created</li>
+      <li>Your display name and profile photo, if you add them</li>
+      <li>Messages, photos and files you send, and when they were sent, delivered and read</li>
+      <li>Your friends, groups, blocked users and any reports you make</li>
+      <li>Your IP address, kept for up to a day to limit abuse</li>
+    </ul>
+    <h2>Why we use it</h2>
+    <p>To sign you in, deliver your messages and keep the service safe. We do not sell your data or show advertising.</p>
+    <h2>Who can see it</h2>
+    <p>Anyone can join a public group and read what you post there, including older messages. People you chat with see your messages, name, photo and whether you have read them. Friends can see when you are online. Other users can find you by username. If you turn on "Show me in Explore", they can also see your name, photo, username and region there.</p>
+    <p>Messages are not end-to-end encrypted, so the people who run this service are technically able to read them. Our hosting and email providers process data for us.</p>
+    <h2>Cookies and storage</h2>
+    <p>We use one login cookie that lasts up to 7 days, and your browser remembers your light or dark theme.</p>
+    <h2>Keeping and deleting</h2>
+    <p>We keep your data while your account exists. Deleting your account in Settings removes your profile, your direct chats, the messages and files you sent, and your place in groups. Reports are kept for safety. Copies may remain in backups for a limited time.</p>
+    <p>You can ask us for a copy of your data, or to correct or delete it.</p>
+    <h2>Contact</h2>
+    <p><% if (contact) { %>Write to <a href="mailto:<%= contact %>"><%= contact %></a> with questions or complaints.<% } else { %>Contact the person who runs this service.<% } %></p>
+  </main>
+</body>
+</html>
